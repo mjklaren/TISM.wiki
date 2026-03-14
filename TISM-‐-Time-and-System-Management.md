@@ -33,7 +33,7 @@ Because TISM uses cooperative multitasking, a single task getting stuck in an in
 The Watchdog runs as a standard, low-priority task within the TISM system (`T_Wtchdg`). Periodically (defined by the `WATCHDOG_CHECK_INTERVAL` macro, defaulting to 30 seconds), the Watchdog iterates through the list of active tasks and sends a `TISM_PING` message to each one. 
 It then expects the receiving tasks to reply with a `TISM_ECHO` message within a specific timeout period (defined by `WATCHDOG_TASK_TIMEOUT`, defaulting to 5 seconds). If a task fails to respond within this window, the Watchdog generates a warning message and routes it to the `TISM_EventLogger`. 
 
-*Note: The watchdog functionality is primarily useful for debugging and can be completely disabled by defining `TISM_DISABLE_WATCHDOG` in `TISM.h` to save resources.*
+*Note: The watchdog functionality is primarily useful for debugging and is disabled by default '(TISM_DISABLE_WATCHDOG` in `TISM.h`).*
 
 **Key APIs and Usage:**
 Unlike the timer module, the Watchdog doesn't expose public functions for the user tasks to call directly. Instead, it operates automatically in the background via its main loop:
