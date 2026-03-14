@@ -2,7 +2,7 @@
 
 ### Architecture and Core Concepts of TISM
 
-TISM is a framework designed for the Raspberry Pi Pico (RP2040 and RP2350) that utilizes **cooperative (non-preemptive) multitasking**. It allows developers to write complex, event-driven programs using state machines. The architecture is built on several core concepts below (more details can be found via the links to the pages on the right):
+TISM is a framework designed for the Raspberry Pi Pico (RP2040 and RP2350) that utilizes **cooperative (non-preemptive) multitasking**. It allows developers to write complex, event-driven programs using state machines. The architecture is built on several core concepts:
 
 *   **Global System State**: All data essential for the system's operation is stored centrally in one large global `TISM_System` struct.
 *   **Dual-Core Scheduling**: The framework takes advantage of both processor cores of the Raspberry Pi Pico. A separate instance of the `TISM_Scheduler` runs on each core. Core 0 evaluates the task list from bottom to top, while Core 1 does this in the opposite direction.
@@ -13,7 +13,7 @@ TISM is a framework designed for the Raspberry Pi Pico (RP2040 and RP2350) that 
 
 ### Components of the Framework
 
-The TISM system is modularly built from several C files, each carrying a specific responsibility:
+The TISM system is modularly built from several C files, each carrying a specific responsibility (more details via the page-links on the right):
 
 **Core Components**
 *   **`main.c`**: The starting point of the application. This is where the TISM system is initialized, all user tasks are registered via `TISM_RegisterTask()`, and the schedulers for both cores are launched.
