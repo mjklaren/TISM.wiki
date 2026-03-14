@@ -37,3 +37,5 @@ The TISM system is modularly built from several C files, each carrying a specifi
 
 **Development Templates**
 *   **`TaskTemplate.c` & `TaskTemplate_minimal.c`**: Templates that demonstrate how quickly a custom TISM task can be written. They show the use of the TISM-specific `INIT`, `RUN`, and `STOP` states and how to process incoming mail.
+
+For more details, click on the respective page-titles on the right.
