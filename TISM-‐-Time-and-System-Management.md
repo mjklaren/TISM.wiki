@@ -20,6 +20,9 @@ The `TISM_SoftwareTimer` task maintains a linear linked list of `TISM_SoftwareTi
     *   `RepetitiveTimer`: Set to `true` if the timer should repeat automatically.
     *   `TimerIntervalMsec`: The delay in milliseconds.
     *   *Returns:* A unique sequence number (or `0` on failure).
+*   **`TISM_SoftwareTimerSetExternal(TISM_Task ThisTask, uint8_t HostID, uint8_t TaskID, uint8_t TimerID, uint32_t Parameter, bool RepetitiveTimer, uint32_t TimerIntervalMsec)`**: an expanded version of the previous function that allows notifications to be sent to 'external' TaskIDs and Host IDs.
+*   **`TISM_SoftwareTimerModifyHostID(TISM_Task ThisTask, uint32_t SequenceNr, uint8_t TargetHostID)`**: Modify the HostID of the specified timer (by SequenceNr).
+*   **`TISM_SoftwareTimerModifyTaskID(TISM_Task ThisTask, uint32_t SequenceNr, uint8_t TargetTaskID)`**: Modify the TaskID of the specified timer (by SequenceNr.).
 *   **`TISM_SoftwareTimerCancel(TISM_Task ThisTask, uint8_t TimerID)`**: Erases all timer entries from the linked list that match the specified `TimerID` for the requesting task. It does this safely by sending a `TISM_CANCEL_TIMER` message to the timer task.
 *   **`TISM_SoftwareTimerCancelBySequenceNr(TISM_Task ThisTask, uint32_t SequenceNr)`**: Cancels a specific timer using the exact sequence number returned during its creation.
 
