@@ -12,9 +12,9 @@ This module provides a mechanism to delay actions or schedule repetitive tasks w
 The `TISM_SoftwareTimer` task maintains a linear linked list of `TISM_SoftwareTimerEntry` structs. When a developer requests a new software timer, an entry is dynamically allocated and added to this list by sending a `TISM_SET_TIMER` message to the timer task. A wake-up timer is set that corresponds to the next timer entry; the scheduler continuously evaluates this wake-up time. When this interval expires, the timer task evaluates the linear list and sends a message to the requesting task, using the `TimerID` as the message type. If the timer is configured as "repetitive", it resets automatically; otherwise, it is removed from the list.
 
 Whenever a timer expires, TISM_SoftwareTimer will send a message to the calling task which contains the following data:
-  - MessageType = <TimerID> specified by user
-  - Payload0    = <Parameter> specified by user  
-  - Payload1    = <SequenceNr> assigned by TISM_SoftwareTimer
+  - MessageType = `TimerID` specified by user
+  - Payload0    = `Parameter` specified by user  
+  - Payload1    = `Timer Sequence Number` assigned by TISM_SoftwareTimer
  
 *Note: This entire module is excluded from compilation if `TISM_DISABLE_SCHEDULER` is defined in `TISM.h`.*
 
